@@ -2,6 +2,18 @@
 
 Local-first Olympic weightlifting video-analysis research prototype. Supports snatch, clean & jerk, clean-only and jerk-only assessments. No accounts, analytics, external scripts or video uploads. All measurements are computed on the device. Source code is included.
 
+## Install on Mac or iPhone
+
+**Mac quick test:** unzip the package. In Terminal, navigate to the extracted folder containing `index.html`, then execute:
+
+```sh
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000` in a current Safari or Chrome version. If Python 3 is not installed, use GitHub Pages instead. Stop the server with Ctrl+C. Do not double-click index.html: modules, secure-context video decoding, and offline installation need a web server.
+
+**GitHub Pages:** Create a dedicated repository (e.g. `lihps-lift-analysis`). Upload the contents of the folder, NOT the ZIP or a nested parent folder. Keep `index.html`, `app.js`, `core.js`, `style.css`, `manifest.webmanifest`, `sw.js`, `icon192.png`, and `icon512.png` together at the repository root. Settings → Pages → Build and deployment → Deploy from a branch → main / (root) → Save. Open the published HTTPS URL in Safari on the iPhone. Share → Add to Home Screen (if offered, enable Open as Web App). Open the installed app once online to let the service worker cache the files. Close/reopen in airplane mode to verify offline startup and local video access. The browser may evict offline storage. Never put athlete videos, names or assessment outputs in the repository. Public Pages exposes application source only; it is not access-controlled. To update the app, update files and increment the cache version in sw.js.
+
 ## Workflow
 
 1. Record a short sagittal clip with the fixed camera perpendicular to the barbell plane, image vertical aligned to gravity, a visible plate hub/marker and a measured physical calibration reference in that same plane. Avoid panning, zooming and stabilization that changes image geometry. Use sufficient shutter speed and lighting. Prefer original unedited video. For a first test, 60 or 120 Hz is a useful compromise.
